@@ -12,6 +12,9 @@ class Specialty(models.Model):
     name=models.CharField(max_length=255)
     created_at=models.DateTimeField(auto_now_add=True)
     updated_at=models.DateTimeField(auto_now=True)
+    class Meta:
+        verbose_name="Specialty"
+        verbose_name_plural = "Specialties"
     
 class Doctor(User):
     license_number = models.CharField(max_length=6,unique=True,validators=[MinLengthValidator(6),MaxLengthValidator(6)])
@@ -22,6 +25,9 @@ class Doctor(User):
         Specialty,
         related_name="doctors"
         )
+    class Meta:
+        verbose_name="Doctor"
+        verbose_name_plural = "Doctors"
 number_validator = RegexValidator(
     regex=r'^\d{8}$',
     message="le numero est incorrect !ne pas respecter le pattern 8 chiffres exacte "
@@ -35,3 +41,6 @@ class Patient(User):
     birth_date=models.DateField(validators=[validate_birth_date])
     created_at=models.DateTimeField(auto_now_add=True)
     updated_at=models.DateTimeField(auto_now=True)
+    class Meta:
+        verbose_name="Patient"
+        verbose_name_plural = "Patients"
