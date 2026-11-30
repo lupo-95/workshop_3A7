@@ -1,0 +1,8 @@
+<h1>detail du docteur {{ doctor.id }}</h1>
+<ul>
+    {% for a in liste %}
+        <li>{{ a.reason }} </li>
+        {% empty %}
+            <li>No appointments found.</li>
+        {% endfor %}
+</ul>
