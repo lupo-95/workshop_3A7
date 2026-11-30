@@ -1,0 +1,50 @@
+<h1> Details docteur </h1>
+
+<h2>Informations personnelles</h2>
+<ul>
+    <li>Username : {{ doc.username }}</li>
+    <li>Prénom : {{ doc.first_name }}</li>
+    <li>Nom : {{ doc.last_name }}</li>
+    <li>Email : {{ doc.email }}</li>
+    <li>Actif : {{ doc.is_active|yesno:"Oui,Non" }}</li>
+    <li>Date d'inscription : {{ doc.date_joined }}</li>
+</ul>
+
+<h2>Informations professionnelles</h2>
+<ul>
+    <li>Numéro de licence : {{ doc.licence_number }}</li>
+    <li>Téléphone : {{ doc.phone }}</li>
+    <li>Créé le : {{ doc.created_at }}</li>
+    <li>Modifié le : {{ doc.updated_at }}</li>
+</ul>
+
+<h2>Spécialités</h2>
+<ul>
+{% for s in doc.specialities.all %}
+    <li>{{ s.name }}</li>
+{% empty %}
+    <li>Aucune spécialité</li>
+{% endfor %}
+</ul>
+
+<h2>Rendez-vous</h2>
+<ul>
+{% for a in liste_app %}
+    <li>
+        {{ a.reason }}
+        <ul>
+            <li>Date : {{ a.appointment_date }}</li>
+            <li>Durée : {{ a.duration_minutes }} minutes</li>
+            <li>Statut : {{ a.get_status_display }}</li>
+            <li>Patient : {{ a.patient.first_name }} {{ a.patient.last_name }} ({{ a.patient.username }})</li>
+            {% if a.prescription %}
+            <li>Ordonnance : <a href="{{ a.prescription.url }}">{{ a.prescription.name }}</a></li>
+            {% endif %}
+        </ul>
+    </li>
+{% empty %}
+    <li>Aucun rendez-vous</li>
+{% endfor %}
+</ul>
+
+<a href="{% url 'listedoctors' %}">Retour</a>

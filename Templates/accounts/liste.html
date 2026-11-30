@@ -1,0 +1,10 @@
+<h1>liste des docs</h1>
+
+<ul>
+{% for d in doctors %}
+<li>
+    <a href ="{% url 'detailDoctor' d.pk %}">{{d.username}}</a>
+</li>
+{% endfor %}
+
+</ul>

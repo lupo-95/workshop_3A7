@@ -1,6 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
-from django.core.validators import MinLengthValidator, RegexValidator
+from django.core.validators import MinLengthValidator, MaxLengthValidator, RegexValidator
 from django.utils import timezone
 from django.core.exceptions import ValidationError
 
@@ -10,6 +10,10 @@ class Specialty(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    class Meta:
+        verbose_name = 'Specialty'
+        verbose_name_plural = 'Specialties'
+
 class User(AbstractUser):
     pass
 
@@ -17,14 +21,18 @@ class Doctor(User):
     licence_number = models.CharField(
         max_length=6,
         unique=True,
-        validators=[MinLengthValidator(6)]
+        validators=[MinLengthValidator(6), MaxLengthValidator(6)]
     )
     phone = models.CharField(max_length=8)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     specialities = models.ManyToManyField(Specialty, related_name="doctors")
 
-    #ssi la classe specialty était définie apres Doctor il faudrait utiliser :
+    class Meta:
+        verbose_name = 'Doctor'
+        verbose_name_plural = 'Doctors'
+
+    #si la classe specialty était définie apres Doctor il faudrait utiliser :
     # specialities = models.ManyToManyField("AccountApp.Specialty", related_name="doctors")
      # car python lit le fichier ligne / ligne et ne connait pas encore une classe qui nest pas encore definie.
 
@@ -46,11 +54,11 @@ class Patient(User):
         validators=[number_validator]
     )
 
-    phone = models.CharField(max_length=8)
+    phone = models.CharField(max_length=8, validators=[number_validator])
     birth_date = models.DateField(validators=[validate_birth_date])
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
-
-
-
+    class Meta:
+        verbose_name = 'Patient'
+        verbose_name_plural = 'Patients'
