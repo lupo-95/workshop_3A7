@@ -1,0 +1,6 @@
+<h1>Confirmation de suppression d'un rendez-vous {{object.id }} d'un patient</h1>
+<form method="post">
+    {% csrf_token %}
+    <p>Êtes-vous sûr de vouloir supprimer ce rendez-vous ?</p>
+    <button type="submit">Confirmer</button>
+</form>

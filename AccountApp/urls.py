@@ -7,4 +7,9 @@ urlpatterns = [
          name='detaildoctor'),
     path('doctors/create/',AddDoctorView.as_view(),
                   name='createdoctor'),
+     path('patients/',ListPatientView.as_view(),name='listepatients'),
+     path('patients/<int:user_id>/rendezvous/',MesRdvs.as_view(),name='mesrdvs'),
+     path('patients/<int:pk>/rendezvous/update/',UpdateRdvView.as_view(),name='updaterdv'),
+     path('patients/<int:pk>/rendezvous/delete/',DeleteAppointementView.as_view(),name='deleterdv'),
+     
 ]
