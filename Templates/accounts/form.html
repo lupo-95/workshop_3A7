@@ -1,7 +1,13 @@
-<h1>formulaire ajout d(un docteur</h1>
+<h1>formulaire ajout d'un docteur</h1>
 <form method="post">
     {% csrf_token %}
-{{form}}
-<button type="submit">save</button>
-
+    <table border="1" cellpadding="5">
+        {{ form.as_table }}
+        <tr>
+            <td colspan="2">
+                <button type="submit">save</button>
+            </td>
+        </tr>
+    </table>
 </form>
+

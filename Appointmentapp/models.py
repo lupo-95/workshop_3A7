@@ -34,6 +34,8 @@ class Appointment(models.Model):
         if modified_date and self.appointment_date <= timezone.localdate():
             raise ValidationError("la date du rendez vous doit être postérieur à la date d'aujourdhui")
     class Meta:
+        verbose_name = 'Appointment'
+        verbose_name_plural = 'Appointments'
         ordering = ["appointment_date"]
         constraints = [
             models.UniqueConstraint(

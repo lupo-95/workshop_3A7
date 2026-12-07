@@ -1,0 +1,36 @@
+<h1>liste des rendez vous </h1>
+<br>
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Motif</th>
+            <th>Date</th>
+            <th>Durée</th>
+            <th>Statut</th>
+            <th>Médecin</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for p in listerendezvous %}
+        <tr>
+            <td>{{p.reason}}</td>
+            <td>{{p.appointment_date}}</td>
+            <td>{{p.duration_minutes}} min</td>
+            <td>{{p.get_status_display}}</td>
+            <td>Dr. {{p.doctor.first_name}} {{p.doctor.last_name}}</td>
+            <td>
+                <a href = "{% url 'deleteRdv'  p.pk %}"> Supprimer </a>
+                {% if p.status == 'PENDING' %}
+                    <a href = "{% url 'updateRdv'  p.pk %}"> Modifier </a>             {% endif %}                
+            </td>
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="6">Aucun rendez-vous</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+<br>
+<button style = "background-color: #acf04d; color: white; border: none; padding: 10px 20px; text-decoration: none;"> <a href="{% url 'listepatients' %}" style="color: white; text-decoration: none;">Retour</a> </button>

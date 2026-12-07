@@ -1,0 +1,30 @@
+<h1>liste des patients{% if user.is_authenticated %} {{ user.username }} / <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Logout</button></form> {% endif %}</h1>
+
+<table border="1" cellpadding="5"> 
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>CIN</th>
+            <th>Téléphone</th>
+            <th>Date de naissance</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for p in patients %}
+        <tr>
+            <td><a href ="{% url 'listerendezVousByPatient' p.id %}">{{p.username}}</a></td>
+            <td>{{p.last_name}}</td>
+            <td>{{p.first_name}}</td>
+            <td>{{p.national_id}}</td>
+            <td>{{p.phone}}</td>
+            <td>{{p.birth_date|date:"d/m/Y"}}</td>
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="6">Aucun patient</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>

@@ -1,10 +1,36 @@
-<h1>liste des docs</h1>
+<h1>liste des médecins</h1>
 
-<ul>
-{% for d in doctors %}
-<li>
-    <a href ="{% url 'detailDoctor' d.pk %}">{{d.username}}</a>
-</li>
-{% endfor %}
-
-</ul>
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>N° d'inscription</th>
+            <th>Téléphone</th>
+            <th>Spécialités</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for p in doctors %}
+        <tr>
+            <td><a href ="{% url 'detailDoctor' p.pk %}">{{p.username}}</a></td>
+            <td>{{p.last_name}}</td>
+            <td>{{p.first_name}}</td>
+            <td>{{p.licence_number}}</td>
+            <td>{{p.phone}}</td>
+            <td>
+                {% for s in p.specialities.all %}
+                    {{s.name}}{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    Aucune
+                {% endfor %}
+            </td>
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="6">Aucun médecin</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>

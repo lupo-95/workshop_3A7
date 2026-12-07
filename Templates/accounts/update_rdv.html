@@ -1,0 +1,7 @@
+<h1>formulaire de modification d'un rendez-vous {{object.id}} d'un patient</h1>
+<form method="post">
+    {% csrf_token %}
+{{form}}
+<button type="submit"> Modifier </button>
+
+</form>

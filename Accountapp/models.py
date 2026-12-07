@@ -13,7 +13,8 @@ class Specialty(models.Model):
     class Meta:
         verbose_name = 'Specialty'
         verbose_name_plural = 'Specialties'
-
+        def __str__(self):
+          return self.name
 class User(AbstractUser):
     pass
 

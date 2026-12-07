@@ -18,11 +18,14 @@ class UserAdminPero(UserAdmin):
 
 
 class SpecialtyAdminPero(admin.ModelAdmin):
-    list_display = ('name', 'created_at', 'updated_at')
+    list_display = ('name', 'get_doctors_count', 'created_at', 'updated_at')    
     search_fields = ('name',)
     ordering = ('name',)
     readonly_fields = ('created_at', 'updated_at')
 
+    @admin.display(description='Doctors')
+    def get_doctors_count(self, obj):
+        return obj.doctors.count()
 
 class DoctorAdminPero(UserAdmin):
     inlines = [AppointmentStacked]

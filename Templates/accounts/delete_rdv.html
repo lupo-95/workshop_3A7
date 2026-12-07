@@ -1,0 +1,8 @@
+<h1>est ce que vous ete sur de vouloir supprimer ce rendez-vous {{object.id}} ?</h1>
+<form method="post">
+    {% csrf_token %}
+{{form}}
+<button type="submit"> Supprimer </button>
+<button style = "background-color: #acf04d; color: white; border: none; padding: 10px 20px; text-decoration: none;"> <a href="{% url 'listerendezVousByPatient' object.patient.id %}" style="color: white; text-decoration: none;">Retour</a> </button>
+
+</form>

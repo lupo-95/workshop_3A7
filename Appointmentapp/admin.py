@@ -28,13 +28,18 @@ class DateAppointementFilter(admin.SimpleListFilter):
 def confirmed_appointment(model, req, queryset):
     queryset.update(status="CONFIRMED")
 
+@admin.action(description="make them cancelled")
+def cancelled_appointment(model, req, queryset):
+    queryset.update(status="CANCELLED")
+
 #@admin.register(Appointment)
 class AppointmentAdminPers(admin.ModelAdmin):
-    actions = [confirmed_appointment]
-    list_display = ('reason', 'status', 'duration_minutes', 'appointment_date')
+    actions = [confirmed_appointment, cancelled_appointment]
+    list_display = ('reason', 'status', 'duration_minutes', 'appointment_date', 'doctor', 'patient')
     list_filter = ('status', 'appointment_date',DateAppointementFilter)
     list_editable = ('status',)
-    search_fields = ('status', 'reason')
+    search_fields = ('status', 'reason', 'doctor__username', 'patient__username')
+    date_hierarchy = 'appointment_date'
     list_per_page = 2
     ordering = ('-appointment_date',)
     fieldsets = (
@@ -47,7 +52,7 @@ class AppointmentAdminPers(admin.ModelAdmin):
         ('Patients/Doctors', {
             'fields': ('patient', 'doctor')
         }),
-        ('Panification', {
+        ('Planification', {
             'fields': ('created_at', 'updated_at')
         }),
     )
