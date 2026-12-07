@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 <h1>Liste des docteurs</h1>
 
@@ -31,3 +32,12 @@
         {% endfor %}
     </tbody>
 </table>
+=======
+<h1>liste des docteurs</h1>
+<ul>
+{% for d in doctors %}
+
+    <li><a href="{% url 'detail_doctor' d.pk %}">{{d.username}}</a></li>
+{% endfor %}
+</ul>
+>>>>>>> de36d5ac09ad1df2cb4ac6378ac8fa528c922a2e

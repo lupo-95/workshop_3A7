@@ -20,7 +20,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
+<<<<<<< HEAD
 SECRET_KEY = 'django-insecure-2bb^4zz3qgx!msg6fzn+bo=na96x(^c&ise*5qrplyz3ij47tv'
+=======
+SECRET_KEY = 'django-insecure-j0$g)18j*e2yvbss=*^z8430po-jea$1u_p)ifzh=(kk^gl=h7'
+>>>>>>> de36d5ac09ad1df2cb4ac6378ac8fa528c922a2e
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -38,7 +42,11 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'AccountApp',
+<<<<<<< HEAD
     'AppointementApp',
+=======
+    'AppointmentApp',
+>>>>>>> de36d5ac09ad1df2cb4ac6378ac8fa528c922a2e
 ]
 
 MIDDLEWARE = [
@@ -77,7 +85,11 @@ WSGI_APPLICATION = 'workshop3A7.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
+<<<<<<< HEAD
         'NAME': BASE_DIR / '3A7.sqlite3',
+=======
+        'NAME': BASE_DIR / 'WadhahLaribidb.sqlite3',
+>>>>>>> de36d5ac09ad1df2cb4ac6378ac8fa528c922a2e
     }
 }
 
@@ -122,6 +134,12 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+<<<<<<< HEAD
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 AUTH_USER_MODEL= "AccountApp.User"
+=======
+MEDIA_URL= '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+AUTH_USER_MODEL = 'AccountApp.User'
+>>>>>>> de36d5ac09ad1df2cb4ac6378ac8fa528c922a2e
