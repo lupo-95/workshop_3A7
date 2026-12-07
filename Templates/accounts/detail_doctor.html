@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <h1> Details docteur </h1>
 
 <h2>Informations personnelles</h2>
@@ -48,3 +49,66 @@
 </ul>
 
 <a href="{% url 'listedoctors' %}">Retour</a>
+=======
+<<<<<<< HEAD
+
+<h1>Détails du docteur</h1>
+
+<table border="1">
+    <tr>
+        <th>Nom d'utilisateur</th>
+        <td>{{ doc.username }}</td>
+    </tr>
+    <tr>
+        <th>Numéro de licence</th>
+        <td>{{ doc.licence_number }}</td>
+    </tr>
+    <tr>
+        <th>Téléphone</th>
+        <td>{{ doc.phone }}</td>
+    </tr>
+    <tr>
+        <th>Spécialités</th>
+        <td>
+            {% for s in doc.specialities.all %}
+                {{ s.name }}
+                {% if not forloop.last %}, {% endif %}
+            {% empty %}
+                Aucune spécialité
+            {% endfor %}
+        </td>
+    </tr>
+</table>
+
+<h2>Liste des rendez-vous</h2>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Motif du rendez-vous</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for a in liste %}
+        <tr>
+            <td>{{ a.reason }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td>Liste vide</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+=======
+<h1>detail du docteur {{ doctor.id }}</h1>
+<ul>
+    {% for a in liste %}
+        <li>{{ a.reason }} </li>
+        {% empty %}
+            <li>No appointments found.</li>
+        {% endfor %}
+</ul>
+>>>>>>> de36d5ac09ad1df2cb4ac6378ac8fa528c922a2e
+>>>>>>> 682804f6ae8534fff7cb675e5603cb8d992d8de1

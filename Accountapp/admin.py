@@ -1,82 +1,73 @@
 from django.contrib import admin
-from django.contrib.auth.admin import UserAdmin
+<<<<<<< HEAD
 from .models import *
-from Appointmentapp.models import Appointment
+from AppointementApp.models import Appointement
+from django.contrib.auth.admin import UserAdmin
+# Register your models here.
+#admin.site.register(User)
+@admin.register(User)
+class UserAdminPero(UserAdmin):
+    add_fieldsets= UserAdmin.add_fieldsets + (
+        ('Informations',
+          {'fields':('email','first_name','last_name')}
+          ),
+    )
+
+#class AppointementStacked(admin.StackedInline):
+class AppointementStacked(admin.TabularInline):
+    model=Appointement
+    extra=1
+class DoctorPersoClass(admin.ModelAdmin):
+    list_display= ('last_name', 'first_name', 'licence_number' , 'phone')
+    list_filter = ('specialities',)
+    search_fields = ('license_number', 'last_name', 'first_name') 
+    ordering = ('last_name',)
+    inlines= [AppointementStacked,]
+    def save_model(self, request, obj, form, change):
+        if not change:
+            obj.set_password(obj.password)
+        return super().save_model(request, obj,
+                                   form, change)
+admin.site.register(Doctor,DoctorPersoClass)
+@admin.register(Patient)
+class PersoPatientAdmin(admin.ModelAdmin):
+    list_display= ('last_name', 'first_name' , 'phone','birth_date')
+    search_fields = ('last_name', 'first_name', 'national_id') 
+    ordering = ('last_name',)
+    inlines= [AppointementStacked,]
+class SpecialityPeroAdmin(admin.ModelAdmin):
+    list_display = ('name',)
+    search_fields = ('name',) 
+    ordering = ('name',)
+
+admin.site.register(Speciality,SpecialityPeroAdmin)
+=======
+
+from AppointmentApp.models import Appointment
+
+from .models import *
+from django.contrib.auth.admin import UserAdmin
 
 # Register your models here.
-
-#class AppointmentStacked(admin.StackedInline):
-class AppointmentStacked(admin.TabularInline):
+@admin.register(User)
+#admin.site.register(User, UserAdmin)
+class UserAdminPerso(UserAdmin):
+    add_fieldsets = UserAdmin.add_fieldsets + (
+        ('informations', {
+            'fields': ('email','first_name', 'last_name')
+        }),
+    )
+#class ApointmentStacked(admin.StackedInline):
+class ApointmentStacked(admin.TabularInline):
     model = Appointment
     extra = 1
-
-
-class UserAdminPero(UserAdmin):
-    list_display = ('username', 'email', 'first_name', 'last_name', 'is_staff')
-    search_fields = ('username', 'email', 'first_name', 'last_name')
-    ordering = ('username',)
-
-
-class SpecialtyAdminPero(admin.ModelAdmin):
-    list_display = ('name', 'get_doctors_count', 'created_at', 'updated_at')    
-    search_fields = ('name',)
-    ordering = ('name',)
-    readonly_fields = ('created_at', 'updated_at')
-
-    @admin.display(description='Doctors')
-    def get_doctors_count(self, obj):
-        return obj.doctors.count()
-
-class DoctorAdminPero(UserAdmin):
-    inlines = [AppointmentStacked]
-    list_display = ('username', 'first_name', 'last_name', 'licence_number', 'phone', 'get_specialities')
-    list_filter = ('specialities', 'is_active')
-    search_fields = ('username', 'first_name', 'last_name', 'licence_number', 'phone')
-    ordering = ('username',)
-    filter_horizontal = UserAdmin.filter_horizontal + ('specialities',)
-    fieldsets = UserAdmin.fieldsets + (
-        ('Doctor info', {
-            'fields': ('licence_number', 'phone', 'specialities')
-        }),
-        ('Planification', {
-            'fields': ('created_at', 'updated_at')
-        }),
-    )
-    add_fieldsets = UserAdmin.add_fieldsets + (
-        ('Doctor info', {
-            'fields': ('licence_number', 'phone', 'specialities')
-        }),
-    )
-    readonly_fields = ('created_at', 'updated_at')
-
-    @admin.display(description='Specialities')
-    def get_specialities(self, obj):
-        return ", ".join(s.name for s in obj.specialities.all())
-
-
-class PatientAdminPero(UserAdmin):
-    inlines = [AppointmentStacked]
-    list_display = ('username', 'first_name', 'last_name', 'national_id', 'phone', 'birth_date')
-    list_filter = ('birth_date', 'is_active')
-    search_fields = ('username', 'first_name', 'last_name', 'national_id', 'phone')
-    ordering = ('username',)
-    fieldsets = UserAdmin.fieldsets + (
-        ('Patient info', {
-            'fields': ('national_id', 'phone', 'birth_date')
-        }),
-        ('Planification', {
-            'fields': ('created_at', 'updated_at')
-        }),
-    )
-    add_fieldsets = UserAdmin.add_fieldsets + (
-        ('Patient info', {
-            'fields': ('national_id', 'phone', 'birth_date')
-        }),
-    )
-    readonly_fields = ('created_at', 'updated_at')
-
-
-admin.site.register(User, UserAdminPero)
-admin.site.register(Doctor, DoctorAdminPero)
-admin.site.register(Patient, PatientAdminPero)
-admin.site.register(Specialty, SpecialtyAdminPero)
+class DoctorPersoClass(admin.ModelAdmin):
+    inlines = [ApointmentStacked,]
+    def save_model(self, request, obj, form, change):
+        if not change:
+            obj.set_password(obj.password)  
+        return super().save_model(request, obj, form, change)
+admin.site.register(Doctor,DoctorPersoClass)
+admin.site.register(Patient)
+admin.site.register(Specialty)
+>>>>>>> de36d5ac09ad1df2cb4ac6378ac8fa528c922a2e

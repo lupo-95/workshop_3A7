@@ -1,6 +1,16 @@
 version = 1
+<<<<<<< HEAD
 revision = 5
 requires-python = ">=3.12"
+=======
+<<<<<<< HEAD
+revision = 3
+requires-python = ">=3.12"
+=======
+revision = 5
+requires-python = ">=3.15"
+>>>>>>> de36d5ac09ad1df2cb4ac6378ac8fa528c922a2e
+>>>>>>> 682804f6ae8534fff7cb675e5603cb8d992d8de1
 
 [[package]]
 name = "asgiref"
@@ -26,7 +36,15 @@ wheels = [
 ]
 
 [[package]]
+<<<<<<< HEAD
 name = "myproject-3a7"
+=======
+<<<<<<< HEAD
+name = "myproject-3a7"
+=======
+name = "myproject"
+>>>>>>> de36d5ac09ad1df2cb4ac6378ac8fa528c922a2e
+>>>>>>> 682804f6ae8534fff7cb675e5603cb8d992d8de1
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
