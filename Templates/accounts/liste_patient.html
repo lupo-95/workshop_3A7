@@ -1,0 +1,40 @@
+
+<h1>Liste des patients    {%if user.is_authenticated %}
+     welcome {{ user.username }} marhbe
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit">Se déconnecter</button>
+        </form> 
+    {% endif %} </h1>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Nom d'utilisateur</th>
+            <th>Num CIN</th>
+            <th>Téléphone</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for d in patients %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ d.username }}</td>
+            <td>{{ d.national_id }}</td>
+            <td>{{ d.phone }}</td>
+          
+            <td>
+                <a href="{% url 'mesRdvs' d.id %}">Mes rendez-vous</a>
+              
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">Aucun patient trouvé.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
